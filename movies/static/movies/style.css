@@ -1,0 +1,734 @@
+
+/* =========================================
+   MOVIEPICK - ANA TASARIM
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #09090d;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* =========================================
+   ÜST MENÜ - NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b0a10;
+    border-bottom: 1px solid #25212b;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: white;
+}
+
+.logo span {
+    color: #ed4266;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: #d6d1db;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #ed4266;
+}
+
+/* =========================================
+   ANA SAYFA - HERO
+========================================= */
+
+.hero {
+    max-width: 1280px;
+    margin: 45px auto 65px;
+    padding: 75px 8%;
+    border-radius: 22px;
+    border: 1px solid #342c39;
+
+    background: linear-gradient(
+        120deg,
+        #302532 0%,
+        #1c1922 55%,
+        #121117 100%
+    );
+}
+
+.eyebrow {
+    color: #f04a70;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero > p:not(.eyebrow) {
+    color: #bbb5c1;
+    font-size: 16px;
+    max-width: 500px;
+    margin-bottom: 32px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #df345b;
+    color: white;
+    padding: 14px 26px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #f04c73;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   FİLM LİSTESİ
+========================================= */
+
+.movies-section {
+    max-width: 1280px;
+    margin: 0 auto 70px;
+    padding: 0 20px;
+}
+
+.movies-section h2 {
+    font-size: 29px;
+    font-weight: 750;
+    margin-bottom: 30px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.movie-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #1b1822;
+    border: 1px solid #302936;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Film afişleri */
+
+.poster-placeholder {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    background: #29212e;
+}
+
+.poster-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s;
+}
+
+.movie-card:hover .poster-placeholder img {
+    transform: scale(1.05);
+}
+
+/* Film kartı bilgileri */
+
+.movie-info {
+    padding: 20px;
+}
+
+.movie-info h3 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.movie-info p {
+    color: #a9a2b1;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.detail-button {
+    display: inline-block;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background: #382631;
+    color: #ff8eab;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.detail-button:hover {
+    background: #df345b;
+    color: white;
+}
+
+/* =========================================
+   FİLM ÖNERİ SAYFASI
+========================================= */
+
+.recommend-page {
+    min-height: calc(100vh - 85px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+}
+
+.recommend-card {
+    width: 100%;
+    max-width: 850px;
+    padding: 42px;
+
+    background: linear-gradient(
+        135deg,
+        #2a222f,
+        #17151e
+    );
+
+    border: 1px solid #3b3040;
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.recommend-label {
+    color: #f04a70;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.recommend-card h1 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin-bottom: 32px;
+}
+
+/* Afiş solda, bilgiler sağda */
+
+.recommend-content {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+/* ÖNERİ SAYFASI AFİŞ BOYUTU */
+
+.recommend-content .recommend-poster {
+    display: block;
+    width: 190px;
+    height: 285px;
+    max-width: 190px;
+    max-height: 285px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 13px;
+    flex-shrink: 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Film bilgileri */
+
+.recommend-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.recommend-details h2 {
+    color: white;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.recommend-details p {
+    color: #bbb4c2;
+    font-size: 15px;
+}
+
+/* Başka film öner butonu */
+
+.recommend-button {
+    display: inline-block;
+    background: #df345b;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.recommend-button:hover {
+    background: #f04c73;
+    transform: translateY(-2px);
+}
+
+/* Diğer bağlantılar */
+
+.recommend-link {
+    display: inline-block;
+    color: #f0a0b6;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.recommend-link:hover {
+    color: white;
+}
+
+/* =========================================
+   FİLM DETAY SAYFASI
+========================================= */
+
+.detail-page {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.detail-card {
+    background: #1c1822;
+    border: 1px solid #352b3b;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.detail-card h1,
+.detail-page h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.detail-card p,
+.detail-page p {
+    color: #c2bac8;
+    margin-bottom: 15px;
+}
+
+.detail-page img {
+    width: 200px;
+    max-width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* =========================================
+   ALT BİLGİ - FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+    padding: 28px 20px;
+    border-top: 1px solid #24202b;
+    color: #918a9b;
+    font-size: 13px;
+}
+
+/* =========================================
+   TABLET UYUMLULUĞU
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        margin: 30px 20px 50px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .poster-placeholder {
+        height: 420px;
+    }
+}
+
+/* =========================================
+   TELEFON UYUMLULUĞU
+========================================= */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 18px 6%;
+        min-height: 75px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero {
+        margin: 25px 15px 45px;
+        padding: 45px 25px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .movies-section {
+        padding: 0 15px;
+    }
+
+    .movies-section h2 {
+        font-size: 24px;
+    }
+
+    .movie-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .poster-placeholder {
+        height: 440px;
+    }
+
+    .recommend-page {
+        padding: 25px 15px;
+    }
+
+    .recommend-card {
+        padding: 25px 20px;
+    }
+
+    .recommend-card h1 {
+        font-size: 24px;
+    }
+
+    .recommend-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .recommend-content .recommend-poster {
+        width: 170px;
+        height: 255px;
+        max-width: 170px;
+        max-height: 255px;
+    }
+
+    .recommend-details h2 {
+        font-size: 26px;
+    }
+
+    .detail-card {
+        padding: 22px;
+    }
+}
+
+/* FILM DETAY SAYFASI */
+
+.detail-page {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 24px;
+}
+
+.detail-card {
+    width: 100%;
+    max-width: 1050px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 45px;
+    background: linear-gradient(135deg, #29212f, #17151e);
+    border: 1px solid #39303e;
+    border-radius: 22px;
+}
+
+.detail-poster {
+    width: 270px;
+    flex-shrink: 0;
+}
+
+.detail-poster img {
+    display: block;
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.detail-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-label {
+    color: #f04469;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.detail-content h1 {
+    font-size: 38px;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.detail-meta span {
+    background: #392a3b;
+    color: #f3dce5;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.detail-content h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin: 20px 0 10px;
+}
+
+.detail-content p {
+    color: #c7bdcb;
+    line-height: 1.8;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.detail-primary,
+.detail-secondary {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.detail-primary {
+    background: #df3459;
+    color: white;
+}
+
+.detail-secondary {
+    background: #392a3b;
+    color: #f5a0b5;
+}
+
+.detail-primary:hover {
+    background: #f04469;
+}
+
+.detail-secondary:hover {
+    background: #49364d;
+}
+
+/* TELEFON UYUMU */
+
+@media (max-width: 700px) {
+    .detail-card {
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .detail-poster {
+        width: 200px;
+        max-width: 100%;
+    }
+
+    .detail-poster img {
+        height: 300px;
+    }
+
+    .detail-content h1 {
+        font-size: 28px;
+    }
+
+    .detail-page {
+        padding: 30px 15px;
+    }
+}
+
+
+/* MOVIEPICK - FILM ARAMA TASARIMI */
+
+.movies-section .search-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 750px;
+    margin: 30px 0 40px;
+}
+
+.movies-section .search-input {
+    flex: 1;
+    min-width: 0;
+    height: 55px;
+    padding: 0 20px;
+    background: #25202d;
+    color: #ffffff;
+    border: 2px solid #514052;
+    border-radius: 12px;
+    font-size: 17px;
+    outline: none;
+}
+
+.movies-section .search-input::placeholder {
+    color: #c7b9cb;
+    opacity: 1;
+}
+
+.movies-section .search-input:focus {
+    border-color: #f04469;
+    box-shadow: 0 0 12px rgba(240, 68, 105, 0.2);
+}
+
+.movies-section .search-button {
+    height: 55px;
+    padding: 0 30px;
+    background: #df3459;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.movies-section .search-button:hover {
+    background: #f04469;
+}
+
+@media (max-width: 500px) {
+    .movies-section .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .movies-section .search-input {
+        flex: none;
+        width: 100%;
+    }
+
+    .movies-section .search-button {
+        width: 100%;
+    }
+}
+
+/* MOVIEPICK - FILM TURU BUTONLARI */
+
+.movies-section .genre-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin: 25px 0 40px;
+}
+
+.movies-section .genre-filters .genre-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 24px;
+    min-height: 48px;
+
+    background: #302333;
+    color: #ffffff;
+
+    border: 2px solid #79536b;
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.movies-section .genre-filters .genre-btn:hover {
+    background: #b72e56;
+    border-color: #f04469;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.movies-section .genre-filters .genre-btn.active {
+    background: #df3459;
+    border-color: #df3459;
+    color: #ffffff;
+    box-shadow: 0 5px 18px rgba(223, 52, 89, 0.3);
+}

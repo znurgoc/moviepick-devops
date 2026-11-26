@@ -1,0 +1,62 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ film.ad }} | MoviePick</title>
+    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{% url 'film_listesi' %}" class="logo">
+        🎬 Movie<span>Pick</span>
+    </a>
+    <nav>
+        <a href="{% url 'film_listesi' %}">Filmler</a>
+    </nav>
+</header>
+
+<main class="detail-page">
+    <div class="detail-card">
+
+        <div class="detail-poster">
+            <img src="{% static 'movies/posters/' %}{{ film.afis }}"
+                 alt="{{ film.ad }} afişi">
+        </div>
+
+        <div class="detail-content">
+            <p class="detail-label">FİLM DETAYLARI</p>
+
+            <h1>{{ film.ad }}</h1>
+
+            <div class="detail-meta">
+                <span>🎭 {{ film.tur }}</span>
+                <span>📅 {{ film.yil }}</span>
+                <span>⭐ IMDb {{ film.imdb }}/10</span>
+            </div>
+
+            <h3>🎥 Yönetmen</h3>
+            <p>{{ film.yonetmen }}</p>
+
+            <h3>📖 Filmin Konusu</h3>
+            <p>{{ film.konu }}</p>
+
+            <div class="detail-actions">
+                <a href="{% url 'film_oner' %}" class="detail-primary">
+                    🎲 Bana Film Öner
+                </a>
+
+                <a href="{% url 'film_listesi' %}" class="detail-secondary">
+                    ← Filmlere Dön
+                </a>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

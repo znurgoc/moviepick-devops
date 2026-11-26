@@ -1,0 +1,54 @@
+[
+{
+    "model": "movies.film",
+    "pk": 1,
+    "fields": {
+        "ad": "Interstellar",
+        "tur": "Bilim Kurgu",
+        "yil": 2014,
+        "afis": "inter.jpg.png",
+        "imdb": 8.7,
+        "yonetmen": "Christopher Nolan",
+        "konu": "Dünya yaşanmaz hale gelmeye başlarken bir grup astronot, insanlık için yeni bir yaşam alanı bulmak amacıyla uzay yolculuğuna çıkar."
+    }
+},
+{
+    "model": "movies.film",
+    "pk": 2,
+    "fields": {
+        "ad": "The Notebook",
+        "tur": "Romantik",
+        "yil": 2004,
+        "afis": "notebook.jpg.png",
+        "imdb": 7.8,
+        "yonetmen": "Nick Cassavetes",
+        "konu": "Farklı sosyal sınıflardan gelen iki gencin aşkı, yıllar boyunca çeşitli engellerle sınanır."
+    }
+},
+{
+    "model": "movies.film",
+    "pk": 3,
+    "fields": {
+        "ad": "The Conjuring",
+        "tur": "Korku",
+        "yil": 2013,
+        "afis": "conjur.jpg.png",
+        "imdb": 7.5,
+        "yonetmen": "James Wan",
+        "konu": "Paranormal olayları araştıran Ed ve Lorraine Warren, yeni taşındıkları evde korkunç olaylar yaşayan bir aileye yardım etmeye çalışır."
+    }
+},
+{
+    "model": "movies.film",
+    "pk": 4,
+    "fields": {
+        "ad": "Inception",
+        "tur": "Bilim Kurgu",
+        "yil": 2010,
+        "afis": "incept.jpg.png",
+        "imdb": 8.8,
+        "yonetmen": "Christopher Nolan",
+        "konu": "İnsanların rüyalarına girerek bilgi çalan yetenekli bir hırsız, bu kez bir kişinin zihnine fikir yerleştirmekle görevlendirilir."
+    }
+}
+]

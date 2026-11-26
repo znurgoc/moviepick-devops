@@ -1,0 +1,80 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoviePick | Film Önerisi</title>
+
+    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
+</head>
+
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">
+            🎬 Movie<span>Pick</span>
+        </a>
+
+        <nav>
+            <a href="{% url 'film_listesi' %}">Filmler</a>
+        </nav>
+    </header>
+
+    <!-- FİLM ÖNERİSİ -->
+    <main class="recommend-page">
+
+        <section class="recommend-card">
+
+            <p class="recommend-label">
+                SENİN İÇİN SEÇTİK
+            </p>
+
+            <h1>Bugün bunu izlemeye ne dersin?</h1>
+
+            <div class="recommend-content">
+
+                <!-- FİLM AFİŞİ -->
+                <img
+                    src="{% static 'movies/posters/' %}{{ film.afis }}"
+                    alt="{{ film.ad }} afişi"
+                    class="recommend-poster"
+                >
+
+                <!-- FİLM BİLGİLERİ -->
+                <div class="recommend-details">
+
+                    <h2>{{ film.ad }}</h2>
+
+                    <p>
+                        {{ film.tur }} • {{ film.yil }}
+                    </p>
+
+                    <a href="{% url 'film_oner' %}"
+                       class="recommend-button">
+                        🎲 Başka Film Öner
+                    </a>
+
+                    <a href="{% url 'film_detay' film.id %}"
+                       class="recommend-link">
+                        Filmi İncele →
+                    </a>
+
+                    <a href="{% url 'film_listesi' %}"
+                       class="recommend-link">
+                        ← Film Listesine Dön
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

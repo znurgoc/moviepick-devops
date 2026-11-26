@@ -1,0 +1,166 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoviePick | Bugün Ne İzlesem?</title>
+
+    <link rel="stylesheet"
+          href="{% static 'movies/style.css' %}">
+</head>
+
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header class="navbar">
+        <a href="{% url 'film_listesi' %}" class="logo">
+            🎬 Movie<span>Pick</span>
+        </a>
+
+        <nav>
+            <a href="{% url 'film_listesi' %}">Filmler</a>
+            <a href="{% url 'film_oner' %}">🎲 Film Öner</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- KARŞILAMA ALANI -->
+        <section class="hero">
+
+            <p class="eyebrow">
+                SİNEMA DÜNYASINA HOŞ GELDİN
+            </p>
+
+            <h1>Bugün ne izlesem?</h1>
+
+            <p>
+                Ruh haline uygun filmi keşfet.
+                Yeni hikâyeler seni bekliyor.
+            </p>
+
+            <a href="#filmler" class="hero-button">
+                Filmleri Keşfet
+            </a>
+
+        </section>
+
+        <!-- FİLMLER -->
+        <section class="movies-section" id="filmler">
+
+            <h2>Popüler Filmler</h2>
+
+            <!-- FİLM ARAMA -->
+            <form method="GET"
+                  action="{% url 'film_listesi' %}#filmler"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="🔎 Film ara..."
+                    value="{{ arama|default:'' }}"
+                    class="search-input"
+                >
+
+                <input
+                    type="hidden"
+                    name="tur"
+                    value="{{ secilen_tur|default:'' }}"
+                >
+
+                <button type="submit"
+                        class="search-button">
+                    Film Ara
+                </button>
+
+            </form>
+
+            <!-- TÜR FİLTRELERİ -->
+            <div class="genre-filters">
+
+                <a href="{% url 'film_listesi' %}?q={{ arama|urlencode }}#filmler"
+                   class="genre-btn {% if not secilen_tur %}active{% endif %}">
+                    🎬 Tüm Filmler
+                </a>
+
+                <a href="{% url 'film_listesi' %}?tur=Bilim%20Kurgu&amp;q={{ arama|urlencode }}#filmler"
+                   class="genre-btn {% if secilen_tur == 'Bilim Kurgu' %}active{% endif %}">
+                    🚀 Bilim Kurgu
+                </a>
+
+                <a href="{% url 'film_listesi' %}?tur=Romantik&amp;q={{ arama|urlencode }}#filmler"
+                   class="genre-btn {% if secilen_tur == 'Romantik' %}active{% endif %}">
+                    💕 Romantik
+                </a>
+
+                <a href="{% url 'film_listesi' %}?tur=Korku&amp;q={{ arama|urlencode }}#filmler"
+                   class="genre-btn {% if secilen_tur == 'Korku' %}active{% endif %}">
+                    👻 Korku
+                </a>
+
+            </div>
+
+            <!-- FİLM KARTLARI -->
+            <div class="movie-grid">
+
+                {% for film in filmler %}
+
+                <div class="movie-card">
+
+                    <!-- FİLM AFİŞİ -->
+                    <div class="poster-placeholder">
+
+                        <img
+                            src="{% static 'movies/posters/' %}{{ film.afis }}"
+                            alt="{{ film.ad }} afişi"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <!-- FİLM BİLGİLERİ -->
+                    <div class="movie-info">
+
+                        <h3>{{ film.ad }}</h3>
+
+                        <p>
+                            {{ film.tur }} • {{ film.yil }}
+                        </p>
+
+                        <a href="{% url 'film_detay' film.id %}"
+                           class="detail-button">
+                            Filmi İncele →
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <p class="no-results">
+                    😔 Aradığın film bulunamadı.
+                    Başka bir film adı veya tür deneyebilirsin.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ALT BİLGİ -->
+    <footer>
+        <p>
+            © 2026 MoviePick | Film keşfetmenin keyfi.
+        </p>
+    </footer>
+
+</body>
+</html>

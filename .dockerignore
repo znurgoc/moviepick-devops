@@ -1,0 +1,25 @@
+
+# Sanal ortam
+venv/
+.venv/
+
+# Python geçici dosyaları
+__pycache__/
+*.pyc
+*.pyo
+
+# Git dosyaları
+.git/
+.gitignore
+
+# Yerel SQLite veritabanı
+db.sqlite3
+db.sqlite3-journal
+
+# Ortam değişkenleri
+.env
+.env.*
+
+# Editör dosyaları
+.vscode/
+.idea/
