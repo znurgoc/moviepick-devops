@@ -71,7 +71,7 @@ https://hub.docker.com/r/znurgoc/moviepick
 Pull the image:
 
 ```bash
-docker pull znurgoc/moviepick:1.0
+docker pull znurgoc/moviepick:1.1
 ```
 
 Run the application:

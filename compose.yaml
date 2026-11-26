@@ -1,7 +1,7 @@
 services:
   web:
     build: .
-    image: znurgoc/moviepick:1.0
+    image: znurgoc/moviepick:1.1
     container_name: moviepick_web
 
     ports:
